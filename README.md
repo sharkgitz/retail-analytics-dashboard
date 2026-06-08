@@ -2,7 +2,9 @@
 
 I picked this dataset because I wanted to practice working with messy, real-world transaction data rather than pre-cleaned tutorial datasets. The UCI Online Retail II dataset covers about two years of wholesale transactions from a UK-based online retailer — the kind of data that actually has missing customer IDs, inconsistent date formats across export batches, and return transactions mixed in with normal orders as negative quantities rather than flagged separately.
 
-The question I started with was: why do some product categories show inconsistent revenue even during months when overall transaction volume is high? I'd seen this pattern described in BI courses but never actually traced it through raw transaction data to a concrete explanation.
+The central finding: **293 products (7.3% of active SKUs) consistently exceed an 8% return rate**, and the same products keep reappearing month after month. That's the signal that makes it a systemic operational issue rather than random noise — a product with a 14% return rate in March will show the same rate in September. The cause is almost always a description or quality mismatch, not buyer behaviour. The dashboard and SQL in this repo were built specifically to surface these products before the next buying cycle, not after the returns are already in.
+
+The broader question I started with was: why do some products show inconsistent revenue even during high-traffic months? Tracing that through 1.06M raw records to a concrete, actionable answer is what this project is about.
 
 I framed the analysis through a MENA distribution lens — specifically the questions a UAE-based regional distributor would ask about a European supplier: which products have strong demand signals in which markets, what the seasonal patterns look like, and which customer accounts show signs of disengaging. This isn't because the data is from UAE, but because those business questions transfer directly, and it's the context I was trying to build intuition for.
 
